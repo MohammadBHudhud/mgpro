@@ -1,0 +1,86 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file: {}
+    file_source: {}
+  downstream_blocks:
+  - append_new_to_value_column_647
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Read CSV File
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: read_csv_file_647
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file: {}
+    file_source: {}
+  downstream_blocks:
+  - write_data_to_csv_647
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Append New To Value Column
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - read_csv_file_647
+  uuid: append_new_to_value_column_647
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file: {}
+    file_source: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Write Data To CSV
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - append_new_to_value_column_647
+  uuid: write_data_to_csv_647
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-10-26 16:31:47.742361+00:00'
+created_by: admin
+data_integration: null
+description: This data pipeline reads a csv file, transforms the "value" column by
+  appending "_new" to each entry, and then loads the transformed data into a new csv
+  file. its purpose is to modify specific data within the file and save the updated
+  dataset for further use or analysis.
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: Csv Value Appender Loader
+notification_config: {}
+overrides: null
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+state_store_config: {}
+tags: []
+type: python
+uuid: csv_value_appender_loader
+variables_dir: /home/src/mage_data/default_repo
+widgets: []
