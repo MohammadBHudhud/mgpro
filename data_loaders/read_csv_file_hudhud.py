@@ -17,6 +17,7 @@ def load_csv_to_dataframe(*args, **kwargs):
     # Read the CSV file into a pandas DataFrame
     csv_file_path: str = None
     df = pd.read_csv(csv_file_path, **kwargs)
+    print("hudhud")
 
     # Ensure the 'value' column exists
     if "value" not in df.columns:
